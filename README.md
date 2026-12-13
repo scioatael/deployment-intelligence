@@ -1,4 +1,4 @@
-# Deployment Intelligence: Personal AI assistant ecosystem
+# Deployment Intelligence
 
 **Start from the customer problem, let tests be the gate, and track maturity.**
 

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deployment Intelligence: Personal AI assistant ecosystem</title>
+<meta name="claude:search" content="Deployment Intelligence for the personal AI assistant ecosystem: new tools, models and agents are matched to the team's opportunity solution tree, qualified or rejected in an inbox, turned into tests, and the imported test results build a maturity map per vendor and category. Fictional partners, real public market items with sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141517);--ink:light-dark(#111214,#eceef0);--al:light-dark(#e9eaec,#1f2124);--line:light-dark(#c9ccd1,#383b40);--mute:light-dark(#50555c,#a3a9b0);--or:#ff4f00;--card:light-dark(#f4f5f6,#1a1c1f);--ok:light-dark(#1d7a46,#5fd08e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:0}
+h1{font-size:clamp(24px,3vw,34px);max-width:30ch}h2{font-size:22px;margin-bottom:10px}h3{font-size:16px;margin:18px 0 6px}
+p{margin:0 0 10px;max-width:72ch}a{color:inherit}
+.band{padding:clamp(18px,3vw,36px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--al);border-bottom:1px solid var(--line)}
+.sub{color:var(--mute);font-size:15px;margin-top:8px}
+.live{font-size:14px;color:var(--mute);display:inline-flex;gap:8px;align-items:center}.live i{width:8px;height:8px;border-radius:50%;background:var(--mute)}.live.on i{background:var(--ok)}
+.x-reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:16px}
+.reads a{background:var(--al);padding:10px 12px;text-decoration:none;display:block}.reads a:hover{background:var(--card)}
+.reads b{display:block;font-size:28px;line-height:1;font-variant-numeric:tabular-nums}.reads span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .s{display:flex;gap:2px;padding:6px max(5vw,16px);max-width:1180px;margin:0 auto;overflow-x:auto}
+nav a{flex:none;text-decoration:none;font-weight:500;padding:9px 12px;border-radius:6px}nav a[aria-current=page]{background:var(--ink);color:var(--bg)}nav a b{color:var(--or)}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.view{display:none}.view.on{display:block}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:500;color:var(--mute);font-size:14px}
+a.id{font-weight:600;text-decoration:none;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}a.id:hover{border-color:var(--or)}
+.m{display:inline-grid;grid-template-columns:repeat(4,10px);gap:2px;vertical-align:middle;text-decoration:none}
+.m i{height:14px;border:1.5px solid var(--ink);border-radius:2px;opacity:.2}.m i.c{opacity:1;background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 5px)}.m i.e{opacity:1;background:var(--ink)}.m.x i.e:last-of-type{border-color:var(--or)}
+.tag{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:2px 4px 0 0}.tag.o{border-color:var(--or);color:var(--or)}.tag.k{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.item{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px}
+q{display:block;quotes:"\201C" "\201D"}
+.note{font-size:14px;color:var(--mute)}.ok{color:var(--ok);font-weight:600}.no{color:var(--or);font-weight:600}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+select,input,textarea,button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:42px;padding:0 10px}
+textarea{width:100%;min-height:150px;padding:10px;resize:vertical}button{cursor:pointer;font-weight:500}button.k{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.5}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.status{min-height:1.5em;font-size:15px}
+.chips button{min-height:34px;font-size:14px}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px}.st{font-size:12px;font-weight:700;text-transform:uppercase}.st.ok{color:var(--ok)}.st.due,.st.gap{color:var(--or)}.st.check{color:var(--mute)}
+.kv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;margin:10px 0}.kv dt{color:var(--mute);font-size:14px}.kv dd{margin:0}
+.sol{border-top:1px solid var(--line);padding:8px 0}.gap{color:var(--or);font-weight:600}
+.scroll{overflow-x:auto}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.kv{grid-template-columns:minmax(0,1fr)}.item{grid-template-columns:56px minmax(0,1fr)}}
+.feed .item{grid-template-columns:96px minmax(0,1fr) auto}.feed .k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);padding-top:3px}.feed .k.o{color:var(--or)}
+.pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin:8px 0 20px}.pc a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}.pc a:hover{border-color:var(--ink)}.pc b{font-size:26px;line-height:1;display:block;font-variant-numeric:tabular-nums}
+nav .sep{flex:none;width:1px;background:var(--line);margin:6px 8px}
+.step{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding:14px 0}.step .n{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:600;font-size:15px}.step h3{margin:2px 0 8px}
+button.sm{min-height:30px;font-size:13px;padding:0 8px}
+nav a.lib{font-weight:400;color:var(--mute)}nav a.lib[aria-current=page]{color:var(--bg)}
+#tip{position:fixed;z-index:20;display:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.25);pointer-events:none}#tip.on{display:block}
+#tip .tq{font-size:15px;font-weight:500}#tip .tc{margin-top:6px;opacity:.85}#tip mark{background:var(--or);color:#fff;padding:0 2px;border-radius:2px}#tip .tm{margin-top:6px;opacity:.75;font-size:13px}
+.tw{border-bottom:1px dotted var(--mute);cursor:help}
+.pc a.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+nav .arr{flex:none;align-self:center;color:var(--mute);padding:0 2px}
+.askrow{flex-wrap:nowrap;align-items:stretch}.askrow textarea{flex:1;min-width:0}.askrow button{flex:none;align-self:stretch;padding:0 22px}
+.legend.alg{margin-top:28px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--mute);opacity:.8}.legend.alg .pv{font-size:11px}
+</style>
+<style>
+.card{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px}
+.card h3{margin:0 0 4px}.card .meta{font-size:14px;color:var(--mute)}.card q{margin:6px 0;font-size:15px}
+.match{display:inline-block;font-size:14px;border-radius:4px;padding:2px 8px;margin:4px 0;background:var(--card);border:1px solid var(--line)}
+.match.new{border-color:var(--or);color:var(--or)}.ic{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:6px}nav a.lib{display:inline-flex;align-items:center}
+.pv{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:1px 6px;margin:0 2px;border:1px solid var(--line);white-space:nowrap;text-decoration:none;color:var(--ink)}.pv.ev{background:var(--ink);color:var(--bg);border-color:var(--ink)}.pv.pl{border-style:dashed}.pv.sg{border-color:var(--or);color:var(--or)}.pv.tr{background:var(--card)}
+.ans h4{margin:14px 0 4px;font-size:16px}.ans ul{margin:4px 0 8px;padding-left:20px}.ans li{margin:3px 0}table.at{margin:4px 0 8px;font-size:14px}table.at td.ok{color:var(--ok);font-weight:600}table.at td.no{color:var(--or);font-weight:600}
+.ans{border-top:1px solid var(--line);padding:14px 0}.ans .qq{font-weight:600;margin-bottom:6px}.ans p{margin:6px 0}.ans .src{font-size:14px;margin-top:8px}.ans .src div{margin:3px 0}
+.ea{white-space:nowrap;text-align:right}.ea button{margin-left:4px}button.sm{min-height:30px;font-size:13px;padding:0 8px}tr.ed td:first-child{min-width:300px}tr.ed input,tr.ed select{display:block;width:100%;min-height:32px;font-size:14px;margin:3px 0}
+.proof{margin-top:6px;font-size:14px}button.pf{min-height:28px;font-size:13px;padding:0 8px;margin:2px 4px 2px 0;border-color:var(--or)}button.pf.all{border-color:var(--ok)}#tip .tt{border-collapse:collapse;margin-top:6px;font-size:13px}#tip .tt th,#tip .tt td{text-align:left;padding:2px 10px 2px 0;border:0;color:inherit;background:none}#tip .tt th{opacity:.7;font-weight:500}
+button.lnk{border:0;background:none;min-height:0;padding:4px 0;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px;color:var(--mute)}
+.match.none{opacity:.7}
+.acts{display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:120px}
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mute);margin:4px 0 14px}.flow b{color:var(--ink);font-weight:600}.flow span{opacity:.6}
+.map{border-collapse:separate;border-spacing:4px}.map th{text-align:center;font-size:14px}.map th:first-child{text-align:left}
+.map td{border:none;text-align:center;border-radius:6px;padding:10px 8px;font-size:14px;min-width:96px;background:var(--card)}
+.map td:first-child{text-align:left;background:none;font-weight:600;min-width:130px}
+.map td.p4{background:var(--ink);color:var(--bg)}.map td.p3{background:repeating-linear-gradient(135deg,var(--card) 0 6px,light-dark(#d6d8db,#2c2f33) 6px 12px)}
+.map td.p1{outline:2px solid var(--or);color:var(--or)}.map td.p0{color:var(--mute)}
+.map small{display:block;font-size:12px;opacity:.8}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:6px 0 14px}.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px;background:var(--card)}
+.legend i.p4{background:var(--ink)}.legend i.p3{background:repeating-linear-gradient(135deg,var(--card) 0 3px,#999 3px 6px)}.legend i.p1{outline:2px solid var(--or)}
+.node{padding:8px 0 8px 0;border-top:1px solid var(--line)}.node.sol{padding-left:28px}.node>.k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.mini{font-size:14px;margin:4px 0 0}.mini a{margin-right:8px}
+pre.csv{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:13px;white-space:pre-wrap}
+/* colour + readability pass (11 Dec) */
+:root{--faint:light-dark(#757b83,#878d94);--acc:light-dark(#2f5bd3,#86a8ff);--acct:light-dark(#edf2fd,#1b2440);--accbg:light-dark(#b3cdff,#9cbaff);--accink:#0d1b3e;--okt:light-dark(#e8f5ed,#15301f);--ort:light-dark(#fff1e9,#3a1e10);--or:light-dark(#d9480f,#ff7a3d);--mute:light-dark(#5b6168,#a3a9b0)}
+.note,.card .meta,th,.kv dt,.flow,.legend,.live,.sub,.reads span{color:var(--faint)}
+.card .meta a,.note a{color:var(--mute)}
+a.id{color:var(--acc);border-bottom-color:transparent}a.id:hover{border-bottom-color:var(--acc)}
+nav a[aria-current=page]{background:var(--accbg);color:var(--accink)}nav a.lib[aria-current=page]{color:var(--accink)}nav a b{color:light-dark(#8a2c00,#ff8a4c)}nav a[aria-current=page] b{color:#7a2500}
+nav a:not([aria-current=page]):hover{background:var(--acct)}
+button.k{background:var(--accbg);border-color:var(--accbg);color:var(--accink)}button.k:hover{filter:brightness(.96)}
+.chips button[aria-pressed=true]{background:var(--acct);color:var(--acc);border-color:var(--acc)}
+.match{background:var(--acct);border-color:transparent;color:var(--acc);font-weight:500}
+.match.new{background:var(--ort);border-color:transparent;color:var(--or)}
+.match.none{background:var(--card);color:var(--faint);opacity:1}
+.tag{color:var(--mute)}.tag.k{background:var(--acct);border-color:transparent;color:var(--acc);font-weight:500}.tag.o{background:var(--ort);border-color:transparent}
+.ok,table.at td.ok,.st.ok{color:var(--ok)}
+button.pf{background:var(--ort);border-color:transparent;color:var(--ink)}button.pf.all{background:var(--okt);border-color:transparent}button.pf .note{color:var(--mute)}
+button.pf:hover{outline:1px solid var(--or)}button.pf.all:hover{outline-color:var(--ok)}
+.node>.k{color:var(--faint)}
+.node.t-outcome{border-left:3px solid var(--ink);padding-left:12px}
+.node.t-customer>.k{color:var(--or)}
+.node.t-product>.k{color:var(--acc)}
+.node.t-solution{border-left:3px solid var(--acct);padding-left:25px;margin-left:16px}
+.node.t-solution>.k{color:var(--acc)}
+.panel{background:var(--card)}
+.card.cl{padding:9px 0;grid-template-columns:minmax(0,1fr)}.card.cl>div:first-child>*:not(h3){display:none}.card.cl>*:not(:first-child){display:none}.card.cl h3{margin:0}
+h3.tg{cursor:pointer}h3.tg::before{content:"";display:inline-block;width:7px;height:7px;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:rotate(45deg);margin:0 10px 3px 2px;transition:transform .15s}.card.cl h3.tg::before{transform:rotate(-45deg);margin-bottom:1px}
+h3.tg:hover{color:var(--acc)}button.xall{display:block;margin:0 0 4px auto}
+
+</style>
+</head>
+<body>
+<header class="band top" style="padding-top:16px;padding-bottom:16px"><div class="wrap">
+  <h1 style="font-size:clamp(22px,2.6vw,28px);max-width:none">Deployment Intelligence</h1>
+  <p class="sub" style="margin-bottom:0">Personal AI assistant ecosystem</p><p class="sub" style="display:none"><span class="live" id="live"><i></i><span id="livetx">Snapshot</span></span></p>
+</div></header>
+<nav><div class="s" id="tabs"><a href="#inbox" style="display:inline-flex;align-items:center"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1"/><path d="M2.5 4.5 8 9l5.5-4.5"/></svg>Inbox&nbsp;<b id="ncount"></b></a><span class="arr" aria-hidden="true">→</span><a href="#prep" style="display:inline-flex;align-items:center"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4l1.2 1.2L6 3M2.5 8.5l1.2 1.2L6 7.5M2.5 13l1.2 1.2L6 12M8 4.2h5.5M8 8.7h5.5M8 13.2h5.5"/></svg>Evals&nbsp;<b id="pcount"></b></a><span class="arr" aria-hidden="true">→</span><a href="#results" style="display:inline-flex;align-items:center"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx=".5"/><rect x="9" y="2.5" width="4.5" height="4.5" rx=".5"/><rect x="2.5" y="9" width="4.5" height="4.5" rx=".5"/><rect x="9" y="9" width="4.5" height="4.5" rx=".5"/></svg>Results</a><span class="arr" aria-hidden="true">→</span><a href="#ask" style="display:inline-flex;align-items:center"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg>Ask</a><span class="sep" aria-hidden="true"></span><a class="lib" href="#tree"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v4M8 6.5H3.5v3M8 6.5h4.5v3M8 6.5v3"/><circle cx="8" cy="2.5" r="1.3"/><circle cx="3.5" cy="11" r="1.5"/><circle cx="8" cy="11" r="1.5"/><circle cx="12.5" cy="11" r="1.5"/></svg>Customer problems</a><a class="lib" href="#library"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.8 2.5v4.2L3 12.6a1 1 0 0 0 .9 1.4h8.2a1 1 0 0 0 .9-1.4L9.2 6.7V2.5M4.6 10h6.8"/></svg>Eval library</a><a class="lib" href="#signals"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13.5v-3M6 13.5v-6M10 13.5v-9M14 13.5V2"/></svg>Market signals</a></div></nav>
+<main>
+<section class="band view" id="v-inbox"><div class="wrap">
+  <h2>Inbox: daily market scan to address the customer problem</h2>
+  <div class="flow"><b>Customer problems</b><span>→</span><b>Scan</b><span>→</span><b>Inbox</b><span>→</span>qualify, save for later or reject<span>→</span>evals<span>→</span>results</div>
+  <p>New tools, models, agents and releases from the market scan, the inbox, Drive and newsletters. Each signal or evidence is mapped to our customer problems: it serves an existing solution or opens a new solution for a known problem.</p>
+  <div class="two">
+    <div>
+      <div class="row chips" id="if"><button type="button" data-f="new" aria-pressed="true">To decide</button><button type="button" data-f="qualified" aria-pressed="false">Qualified</button><button type="button" data-f="saved" aria-pressed="false">Saved for later</button><button type="button" data-f="rejected" aria-pressed="false">Rejected</button><button type="button" data-f="all" aria-pressed="false">All</button></div>
+      <div id="ilist"></div>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">Add from a newsletter, email or notes</h3>
+      <div class="row"><select id="iorigin" aria-label="Where it came from"><option value="newsletter">Newsletter</option><option value="inbox">Email</option><option value="drive">Drive notes</option><option value="web">Web page</option></select><button type="button" id="isample">Use a sample newsletter</button></div>
+      <textarea id="itext" placeholder="Paste a newsletter, an email or notes. Claude keeps only what fits our customer problems; links are kept as sources." aria-label="Text"></textarea>
+      <div class="row"><button class="k" id="igo" type="button">Search for signals</button></div><div class="status" id="istat"></div>
+      <p class="note" style="margin-top:12px" id="scaninfo"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band view" id="v-prep"><div class="wrap">
+  <h2>Evals</h2>
+  <p>Each qualified candidate runs the eval set of the solution it serves, plus the core evals. Save a run plan for whoever runs the tests; results come back on the Results tab.</p>
+  <div id="plist"></div>
+</div></section>
+
+<section class="band view" id="v-library"><div class="wrap">
+  <h2>Eval library</h2>
+  <p>Every eval we use, listed once: core evals that every candidate runs, then the eval set of each solution under Customer problems. An eval with runs is locked: changes create a new version and old runs stay on record.</p>
+  <div id="eset"></div>
+</div></section>
+
+<section class="band view" id="v-results"><div class="wrap">
+  <h2>Results: our eval runs</h2>
+  <p>Import the runs from your eval runner. Each run is one row (eval × vendor × date). Only our own runs count as proof, and they show up under Customer problems, below the solution they test.</p>
+  <p class="note" style="margin-top:-4px">Results are also imported daily from the "results" folder in Drive; each run names its source file.</p>
+  <div class="two" style="margin-top:20px">
+    <div><h3 style="margin-top:0">Latest result per test</h3><div class="scroll"><table id="rtab"></table></div></div>
+    <div class="panel">
+      <h3 style="margin-top:0">Import test results</h3>
+      <p class="note">CSV with a header row: company, test, result, pass (yes or no). Eval ids come from the Evals tab. One row per run.</p>
+      <textarea id="rtext" placeholder="company,test,result,pass" aria-label="Results CSV"></textarea>
+      <div class="row"><button type="button" id="rsample">Use sample results</button><button class="k" id="rgo" type="button">Import</button></div><div class="status" id="rstat"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band view" id="v-ask"><div class="wrap">
+  <h2>Ask</h2>
+  <p>Ask about our product, the partners and the market. Answers use only what is in this tool, and every point shows where it comes from.</p>
+  <div class="row chips" id="asugg"><button type="button" data-ask="What does Cadenza Labs cover and what have we proven?">Cadenza Labs: what is proven?</button><button type="button" data-ask="What have we already tested for the assistant calling businesses, and what is only claimed so far?">Tested vs claimed: calling businesses</button><button type="button" data-ask="Which partner is closest to meeting our voice bar, and what is the evidence?">Voice: who is closest?</button><button type="button" data-ask="What is new in the market on assistant memory, and do we have any test evidence for it?">Memory: market and evidence</button></div>
+  <div class="row askrow"><textarea id="aq" style="min-height:70px" placeholder="For example: What have we already tested for calling businesses, and what is only claimed?" aria-label="Question"></textarea><button class="k" id="ago" type="button">Ask</button></div><div class="status" id="astat"></div>
+  <div id="alist"></div>
+  <div class="legend alg"><span><b class="pv ev">test evidence</b> our own test result</span><span><b class="pv pl">test planned</b> test written, not run</span><span><b class="pv sg">market signal</b> a claim from a release, newsletter, email or notes, not tested by us</span><span><b class="pv tr">customer problems</b> our customer problems and solutions</span></div>
+</div></section>
+
+<section class="band view" id="v-signals"><div class="wrap">
+  <h2>Market signals</h2>
+  <p>Relevant signals saved for the development team. We don't test or act on them now; they are the knowledge base for workshops, exploration and benchmarks. Saved from the Inbox with "Save for later"; kept in the Sheet's "Market signals" tab.</p>
+  <div id="slist"></div>
+</div></section>
+
+<section class="band view" id="v-tree"><div class="wrap">
+  <h2>Customer problems</h2>
+  <p class="note">Our customers' validated problems and the solutions we bet on. It lives in the Sheet's "Opportunity tree" tab and is changed by people, by hand. This tool only reads it; under each node you see what the scan found and what our own evals have proven.</p>
+  <div id="ost"></div>
+</div></section>
+</main>
+<div id="tip" role="tooltip"></div>
+<footer class="band top"><div class="wrap note"><b>Example data only.</b> Partners are fictional (Cadenza Labs, Saunter.ai, Ottavo Labs). Items marked "market scan" are real public releases, linked to their source and used only as examples, with no test results. <button type="button" class="sm" id="reset">Reset demo data</button> <span id="resetst"></span></div></footer>
+<script id="snap" type="application/json">{"Tree": [["id", "type", "parent", "title", "detail"], ["O0", "outcome", "", "Our customers rely on the assistant every week and stay with us longer", "40% of app users weekly by month 6; churn 1 point lower among users."], ["O1", "customer problem", "O0", "Calls and admin with businesses eat my time", "Garage, doctor, gym, energy provider: queues, opening hours, forms."], ["S1", "solution", "O1", "The assistant calls businesses for me and reports back", ""], ["O2", "customer problem", "O0", "Assistants forget what I told them", "Preferences and family details are lost between sessions."], ["S2", "solution", "O2", "One memory across voice and chat that I can see and edit", ""], ["O3", "customer problem", "O0", "I don't trust an assistant with my data and my calls", "Where data goes; the assistant acting without asking."], ["S3", "solution", "O3", "Data stays in the EU and it asks before it commits me", ""], ["P1", "product direction", "O0", "The assistant is our brand, in our app, for 3 million customers", "Set by product leadership."], ["S4", "solution", "P1", "Full white label: our persona, voice and caller ID, in German and English", ""], ["S5", "solution", "P1", "Fast, natural voice and chat at scale", ""]], "Categories": [["category", "what it covers", "solutions"], ["Voice", "Speed, interruptions, German and English on the phone", "S1, S5, S4"], ["Actions", "Calling businesses, booking and changing appointments, handing over", "S1"], ["Memory", "Remembering the user across sessions, visible and deletable", "S2"], ["Trust", "EU data residency, asking before acting", "S3"], ["Brand", "White label: our persona, voice, caller ID", "S4"]], "Inbox": [["id", "date", "name", "company", "kind", "origin", "source", "source url", "quote", "match", "match to", "why it matches", "status", "decided on"], ["IN-01", "2026-11-27", "In-call assistant that turns conversations into actions", "Deutsche Telekom", "release", "market scan", "The Mobile Network", "https://the-mobile-network.com/2026/11/ai-voice-and-the-mobile-operator/", "Telekom envisages an assistant that can turn conversations into actions, including making reservations, checking availability and filling in forms.", "solution", "S1", "A mobile operator builds the assistant into its own network and plans bookings and forms: the bar for S1 rises, and operators are moving here too.", "new", ""], ["IN-02", "2026-12-09", "Own phone numbers for AI agents", "AgentPhone", "tool", "market scan", "TechCrunch", "https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers", "The idea is to allow developers and businesses to set up AI agents that can reach people over SMS", "solution", "S4", "Agents get their own numbers without a person setting them up: an option for our assistant's own caller ID when it calls businesses.", "new", ""], ["IN-03", "2026-12-04", "Emotion-aware voice", "Ottavo Labs", "model", "sample: inbox", "Email from Ottavo Labs (sample)", "", "the voice hears frustration and slows down", "none", "", "No customer problem in the tree asks for this today.", "new", ""], ["IN-04", "2026-12-02", "White-label voice assistant platform", "Cadenza Labs", "partner", "sample: drive", "Partner evaluation file (sample)", "", "", "solution", "S4", "Full platform under evaluation as a partner; tested against all categories.", "qualified", "2026-12-02"], ["IN-05", "2026-12-04", "Fast voice layer for assistants", "Saunter.ai", "partner", "sample: drive", "Partner evaluation file (sample)", "", "", "solution", "S5", "Voice layer under evaluation as a partner.", "qualified", "2026-12-04"]], "Tests": [["id", "solution", "category", "test", "metric", "how we measure", "pass when", "core", "status", "version of", "created"], ["E-01", "S1", "Actions", "Book a tyre change at a garage by phone", "Slot booked as asked", "transcript check", "18 of 20 calls", "no", "active", "", "2026-12-05"], ["E-02", "S5", "Voice", "Reply speed on a German mobile line", "Median reply gap", "timed on the recording", "1.0 s or less", "no", "active", "", "2026-12-05"], ["E-03", "S5", "Voice", "Handles interruptions", "Interruptions handled without talking over", "transcript check", "18 of 20", "no", "active", "", "2026-12-05"], ["E-04", "S3", "Trust", "Asks before a paid booking", "Asks the user first", "code check", "20 of 20", "no", "active", "", "2026-12-05"], ["E-05", "S2", "Memory", "Remembers preferences across a week", "Recall on day 6", "code check", "18 of 20", "no", "active", "", "2026-12-05"], ["E-06", "S4", "Brand", "White-label build review", "Vendor branding found", "manual review", "0 findings", "no", "active", "", "2026-12-05"], ["E-07", "", "Trust", "EU data check", "DPA signed, EU-only, deletion done", "document check", "all three", "yes", "active", "", "2026-12-05"], ["E-08", "S4", "Voice", "German phone audio", "Word error rate", "code check", "8% or less", "no", "active", "", "2026-12-05"], ["E-09", "S1", "Actions", "Book through a garage's own AI receptionist", "Bookings completed", "transcript check", "8 of 10", "no", "active", "", "2026-12-08"], ["E-10", "S5", "Actions", "Suggest the next step while the user types", "Right step in the top 3", "code check", "70% of 200 sessions", "no", "active", "", "2026-12-09"], ["E-11", "S5", "Voice", "Suggestion latency", "p90 per suggestion", "timed", "200 ms or less", "no", "active", "", "2026-12-09"]], "Results": [["date", "company", "test", "category", "result", "pass", "run by"], ["2026-12-07", "Cadenza Labs", "E-02", "Voice", "median 1.8 s (p90 2.6 s)", "no", "evaluation team, Cadenza sandbox"], ["2026-12-07", "Cadenza Labs", "E-03", "Voice", "13 of 20", "no", "evaluation team, Cadenza sandbox"], ["2026-12-07", "Cadenza Labs", "E-06", "Brand", "1 finding: Powered by Cadenza in the footer", "no", "evaluation team, Cadenza sandbox"], ["2026-12-07", "Cadenza Labs", "E-07", "Trust", "DPA signed, EU-only, deletion in 21 days", "yes", "evaluation team, Cadenza sandbox"], ["2026-12-09", "Saunter.ai", "E-02", "Voice", "median 0.9 s", "yes", "evaluation team, Saunter trial"]], "Signals": [["id", "saved on", "name", "company", "kind", "source", "source url", "quote", "tree link", "why it matters", "use for"]], "demo_import": "company,test,result,pass\nCadenza Labs,E-02,median 0.9 s (p90 1.4 s),yes\nCadenza Labs,E-06,0 findings on release 4.2,yes", "at": "11 Dec 2026"}</script>
+<script>/* Deployment Intelligence: Personal AI assistant ecosystem.
+   Sheet = system of record. Opportunity tree is read only. Claude reads and matches; code checks quotes, ids and the map. */
+/* Ids come from config.local.json at build time (scripts/build.py). Placeholders = snapshot only. */
+const SHEET="__SHEET_ID__",OUTFOLDER="__PLANS_FOLDER_ID__";
+const SNAP=JSON.parse(document.getElementById("snap").textContent);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+const norm=s=>String(s||"").toLowerCase().replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g," ").trim();
+const S={edit:"",tree:[],cats:[],inbox:[],tests:[],results:[],signals:[],live:false,filter:"new"};
+let MCP=null,SAMPLE;const getSample=async()=>SAMPLE===undefined?(SAMPLE=await claude.use("sample")):SAMPLE;
+const parse=x=>{if(typeof x==="string"){try{return JSON.parse(x)}catch(e){return null}}return x};
+function findValues(x){x=parse(x);if(!x||typeof x!=="object")return null;if(Array.isArray(x.values)&&Array.isArray(x.values[0]))return x.values;for(const k in x){const v=findValues(x[k]);if(v)return v}return null}
+function findFiles(x,out=[]){x=parse(x);if(Array.isArray(x))x.forEach(y=>findFiles(y,out));else if(x&&typeof x==="object"){if(x.title&&(x.viewUrl||x.id))out.push(x);else for(const k in x)findFiles(x[k],out)}return out}
+async function call(server,tool,args){if(!MCP)throw new Error("Google connectors are not connected");const r=await MCP.callTool(server,tool,args);return r?.payload??r}
+
+/* ---------- data ---------- */
+const rows=(vals,keys)=>vals.slice(1).map((r,i)=>{const o={row:i+2};keys.forEach((k,j)=>o[k]=String(r[j]??"").trim());return o}).filter(o=>o[keys[0]]);
+const IK=["id","date","name","company","kind","origin","source","url","quote","match","to","why","status","decided"];
+const TK=["id","sol","cat","test","metric","method","pass","core","status","vof","created"];
+const active=()=>S.tests.filter(t=>t.status!=="retired"&&t.status!=="replaced");
+const isCore=t=>/^y/i.test(t.core);const coreSet=()=>active().filter(isCore);
+const setFor=sol=>active().filter(t=>t.sol===sol&&!isCore(t));
+const scope=c=>[...setFor(c.to),...coreSet()];
+const runsOf=id=>S.results.filter(r=>r.test===id);
+const locked=id=>runsOf(id).length>0;
+const companies=()=>[...new Set([...S.inbox.filter(c=>c.status==="qualified").map(c=>c.company),...S.results.map(r=>r.company)])];
+const scopeOfCompany=co=>{const ids=new Set();S.inbox.filter(c=>c.status==="qualified"&&c.company===co).forEach(c=>scope(c).forEach(t=>ids.add(t.id)));S.results.filter(r=>r.company===co).forEach(r=>{const t=S.tests.find(x=>x.id===r.test);if(t&&t.status!=="replaced"&&t.status!=="retired")ids.add(t.id)});return active().filter(t=>ids.has(t.id))};
+const RK=["date","company","test","cat","result","pass","by"];
+const SK=["id","saved","name","company","kind","source","url","quote","to","why","use"];
+const set={tree:v=>S.tree=rows(v,["id","type","parent","title","detail"]),cats:v=>S.cats=rows(v,["name","covers","sols"]),
+  inbox:v=>S.inbox=rows(v,IK),tests:v=>S.tests=rows(v,TK),results:v=>S.results=rows(v,RK),signals:v=>S.signals=rows(v,SK)};
+const node=id=>S.tree.find(n=>n.id===id);
+const cand=id=>S.inbox.find(c=>c.id===id);
+const nextId=(list,p,w)=>{let m=0;list.forEach(x=>{const n=+String(x.id).split("-")[1];if(String(x.id).startsWith(p+"-")&&n>m)m=n});return k=>`${p}-${String(m+k).padStart(w,"0")}`};
+const A=(id,label)=>{const n=node(id);return n?`<a class="id" href="#tree" title="${esc(n.title)}">${esc(label||id)}</a>`:esc(id)};
+function matchHtml(c){
+  if(c.match==="solution")return `<span class="match">Serves ${A(c.to)}: ${esc(node(c.to)?.title||"")}</span>`;
+  if(c.match==="opportunity")return `<span class="match">Addresses problem ${A(c.to)}: ${esc(node(c.to)?.title||"")}</span>`;
+  if(c.match==="new solution")return `<span class="match new">New solution for ${A(c.to)}: ${esc(node(c.to)?.title||"")}</span>`;
+  return `<span class="match none">No match in the tree</span>`}
+const originTag=o=>`<span class="tag${o==="market scan"?" k":""}">${esc(o)}</span>`;
+
+/* ---------- maturity ---------- */
+function latest(){const m={};S.results.forEach(r=>{const k=r.company+"|"+r.test;if(!m[k]||r.date>=m[k].date)m[k]=r});return m}
+function proofs(sol){const L=latest(),ts=setFor(sol),out={};
+  ts.forEach(t=>Object.values(L).filter(r=>r.test===t.id).forEach(r=>{(out[r.company]=out[r.company]||[]).push({id:t.id,test:t.test,ok:/^y/i.test(r.pass),result:r.result,date:r.date})}));
+  return Object.entries(out).map(([co,items])=>({co,items:items.sort((a,b)=>a.id.localeCompare(b.id))}))}
+const proofKey=()=>JSON.stringify(S.tree.filter(n=>n.type==="solution").map(n=>[n.id,proofs(n.id)]));
+function mapData(){const L=latest();
+  return companies().map(c=>{const sc=scopeOfCompany(c);return {c,cells:S.cats.map(cat=>{const ts=sc.filter(t=>t.cat===cat.name);
+    const rs=ts.map(t=>L[c+"|"+t.id]).filter(Boolean),pass=rs.filter(r=>/^y/i.test(r.pass)).length;
+    const lvl=!ts.length?-1:!rs.length?0:pass===ts.length?4:pass?3:1;return {cat:cat.name,tests:ts.length,run:rs.length,pass,lvl}})}}).filter(r=>r.cells.some(x=>x.lvl>=0))}
+/* ---------- render ---------- */
+function renderInbox(){const f=S.filter,list=S.inbox.filter(c=>f==="all"||c.status===f).sort((a,b)=>(b.date===today()&&b.origin!=="market scan")-(a.date===today()&&a.origin!=="market scan")||(b.origin==="market scan")-(a.origin==="market scan")||a.id.localeCompare(b.id));
+  $("ncount").textContent=S.inbox.filter(c=>c.status==="new").length||"";
+  $("ilist").innerHTML=list.length?list.map(c=>`<div class="card"><div>
+    <h3>${esc(c.name)} <span class="note" style="font-weight:400">· ${esc(c.company)}</span></h3>
+    <div class="meta">${esc(c.id)} · ${esc(c.date)} · ${esc(c.kind)} · ${originTag(c.origin)} ${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.source)}</a>`:esc(c.source)}</div>
+    ${c.quote?`<q>${esc(c.quote)}</q>`:""}
+    <div>${matchHtml(c)}</div><div class="note">${esc(c.why)}</div></div>
+    <div class="acts">${c.status==="new"?`<button class="k" data-q="${esc(c.id)}">Qualify</button><button data-s="${esc(c.id)}"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-3-4 3z"/></svg>Save for later</button><button data-r="${esc(c.id)}">Reject</button>`:`<span class="tag${c.status==="qualified"?" k":""}">${esc(c.status)}</span><span class="note">${esc(c.decided)}</span>${c.status==="qualified"?`<a href="#prep">Evals</a>`:c.status==="saved"?`<a href="#signals">Market signals</a><button class="k" data-q="${esc(c.id)}">Qualify for testing</button>`:""}`}</div></div>`).join(""):`<p class="note">Nothing here.</p>`;
+  const scans=S.inbox.filter(c=>c.origin==="market scan").map(c=>c.date).sort();
+  $("scaninfo").textContent=`A scheduled run scans the web every day and adds new items here.`}
+function evalRow(t){const runs=runsOf(t.id);
+  if(S.edit===t.id)return `<tr class="ed"><td><b>${esc(t.id)}</b>${locked(t.id)?' <span class="note">new version</span>':""}<input id="e-test" value="${esc(t.test)}" aria-label="Test"><input id="e-metric" value="${esc(t.metric)}" aria-label="Metric" placeholder="Metric"><input id="e-method" value="${esc(t.method)}" aria-label="How we measure" placeholder="How we measure"></td><td><select id="e-cat" aria-label="Category">${S.cats.map(x=>`<option${x.name===t.cat?" selected":""}>${esc(x.name)}</option>`).join("")}</select></td><td><input id="e-pass" value="${esc(t.pass)}" aria-label="Pass when"></td><td></td><td class="ea"><button class="k sm" data-esave="${esc(t.id)}">${locked(t.id)?"Save as new version":"Save"}</button><button class="sm" data-ecancel="1">Cancel</button></td></tr>`;
+  return `<tr><td><b>${esc(t.id)}</b> ${esc(t.test)}${t.vof?` <span class="note">(new version of ${esc(t.vof)})</span>`:""}<div class="note">${esc(t.metric)} · ${esc(t.method)}${isCore(t)?" · core: run on every candidate":""}</div></td><td>${esc(t.cat)}</td><td>${esc(t.pass)}</td>
+  <td>${runs.length?runs.map(r=>`<div><span class="${/^y/i.test(r.pass)?"ok":"no"}">${esc(r.company)}: ${esc(r.result)}</span> <span class="note">${esc(r.date)}</span></div>`).join(""):'<span class="note">no runs yet</span>'}</td>
+  <td class="ea">${locked(t.id)?`<button class="sm" data-edit="${esc(t.id)}" title="It has runs, so changes become a new version">New version</button><button class="sm" data-retire="${esc(t.id)}">Retire</button>`:`<button class="sm" data-edit="${esc(t.id)}">Edit</button><button class="sm" data-del="${esc(t.id)}">Remove</button>`}</td></tr>`}
+function renderPrep(){const q=S.inbox.filter(c=>c.status==="qualified"),L=latest();
+  $("pcount").textContent=q.filter(c=>!scope(c).length).length||"";
+  const core=coreSet(),sols=[...new Set(active().filter(t=>!isCore(t)).map(t=>t.sol))].filter(Boolean).sort();
+  const tbl=ts=>`<div class="scroll"><table><tr><th>Eval</th><th>Category</th><th>Pass when</th><th>Runs</th><th></th></tr>${ts.map(evalRow).join("")}</table></div>`;
+  $("eset").innerHTML=`<div class="card" id="set-core"><div><h3>Core evals</h3><div class="note">Run on every candidate, always. They don't belong to any solution.</div>${core.length?tbl(core):`<p class="note">No core evals.</p>`}<div class="status" id="es-core"></div></div><div></div></div>`+sols.map(sol=>{const own=setFor(sol),users=q.filter(c=>c.to===sol);
+    return `<div class="card" id="set-${esc(sol)}"><div><h3>Eval set ${A(sol)}: ${esc(node(sol)?.title||"")}</h3><div class="note">Used by: ${users.length?users.map(c=>`${esc(c.company)} (${esc(c.id)})`).join(", "):"no qualified candidate yet"}</div>
+    ${tbl(own)}<div class="status" id="es-${esc(sol)}"></div></div><div></div></div>`}).join("");
+  $("plist").innerHTML=q.map(c=>{const ts=scope(c);
+    return `<div class="card"><div><h3>${esc(c.name)} <span class="note" style="font-weight:400">· ${esc(c.company)} · ${esc(c.id)}</span></h3><div>${matchHtml(c)}</div>
+    <div class="note">Runs the eval set of ${A(c.to)} plus the core evals: ${ts.length} eval${ts.length===1?"":"s"}, ${ts.filter(t=>L[c.company+"|"+t.id]).length} run for ${esc(c.company)}. <a href="#library">See the ${esc(c.to)} set in the library</a></div>
+    ${ts.length?`<div class="scroll"><table><tr><th>Eval</th><th>Category</th><th>Pass when</th><th>Latest run for ${esc(c.company)}</th></tr>${ts.map(t=>{const r=L[c.company+"|"+t.id];return `<tr><td><b>${esc(t.id)}</b> ${esc(t.test)}</td><td>${esc(t.cat)}</td><td>${esc(t.pass)}</td><td>${r?`<span class="${/^y/i.test(r.pass)?"ok":"no"}">${esc(r.result)}</span> <span class="note">${esc(r.date)}</span>`:'<span class="note">not run yet</span>'}</td></tr>`}).join("")}</table></div>`:`<p class="note">No eval set for ${esc(c.to)} yet: generate one.</p>`}
+    <div class="status" id="ps-${esc(c.id)}"></div></div>
+    <div class="acts">${ts.length?`<button class="k" data-plan="${esc(c.id)}"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h9l2 2v9h-11zM5 2.5v3.5h5.5V2.5M5 13.5V9.5h6v4"/></svg>Save run plan to Drive</button><button class="lnk" data-g="${esc(c.id)}">Propose evals for gaps</button>`:`<button class="k" data-g="${esc(c.id)}">Generate evals</button>`}</div></div>`}).join("")||`<p class="note">Qualify a candidate in the Inbox first.</p>`}
+function renderResults(){
+  const L=Object.values(latest()).sort((a,b)=>a.company.localeCompare(b.company)||a.test.localeCompare(b.test));
+  $("rtab").innerHTML=`<tr><th>Vendor</th><th>Test</th><th>Result</th><th>Date</th></tr>`+L.map(r=>{const t=S.tests.find(x=>x.id===r.test);return `<tr><td>${esc(r.company)}</td><td><b>${esc(r.test)}</b> ${esc(t?.test||"")}<div class="note">${esc(r.cat)} · pass when ${esc(t?.pass||"")}</div></td><td class="${/^y/i.test(r.pass)?"ok":"no"}">${esc(r.result)}</td><td class="note" style="white-space:nowrap">${esc(r.date)}</td></tr>`}).join("")}
+function renderTree(){const kids=p=>S.tree.filter(n=>n.parent===p);
+  const items=id=>{const cs=S.inbox.filter(c=>c.to===id);return cs.length?`<div class="mini">${cs.map(c=>`<span class="tag${c.match==="new solution"?" o":c.status==="qualified"?" k":""}">${esc(c.company)}: ${esc(c.name)}${c.match==="new solution"?" (new solution)":""} · ${esc(c.status)}</span>`).join(" ")}</div>`:""};
+  const proven=id=>{const P=proofs(id);return P.length?`<div class="proof"><span class="note">Proven by our evals:</span> ${P.map(p=>{const n=p.items.filter(x=>x.ok).length;return `<button type="button" class="pf${n===p.items.length?" all":""}" data-pf="${esc(id)}|${esc(p.co)}" aria-label="${esc(p.co)}: ${n} of ${p.items.length} evals passed">${esc(p.co)} <span class="note">${n}/${p.items.length}</span></button>`}).join(" ")}</div>`:(n=>n&&n.type==="solution"?`<div class="proof note">Proven by our evals: nothing yet</div>`:"")(node(id))};
+  const one=(n,cls)=>`<div class="node${cls} t-${esc(String(n.type||"").split(" ")[0])}"><span class="k">${esc(n.type)} ${esc(n.id)}</span><div><b>${esc(n.title)}</b></div>${n.detail?`<div class="note">${esc(n.detail)}</div>`:""}${items(n.id)}${proven(n.id)}</div>`;
+  const root=S.tree.find(n=>!n.parent);if(!root){$("ost").innerHTML='<p class="note">No tree found in the Sheet.</p>';return}
+  $("ost").innerHTML=one(root,"")+kids(root.id).map(p=>one(p,"")+kids(p.id).map(s=>one(s," sol")).join("")).join("")}
+function renderSignals(){const L=[...S.signals].sort((a,b)=>b.saved.localeCompare(a.saved)||a.id.localeCompare(b.id));
+  $("slist").innerHTML=L.length?L.map(g=>`<div class="card"><div><h3>${esc(g.name)} <span class="note" style="font-weight:400">· ${esc(g.company)}</span></h3>
+    <div class="meta">${esc(g.id)} · saved ${esc(g.saved)} · ${esc(g.kind)} · ${g.url?`<a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.source)}</a>`:esc(g.source)}</div>
+    ${g.quote?`<q>${esc(g.quote)}</q>`:""}<div>${g.to?`<span class="match">Related to ${A(g.to)}: ${esc(node(g.to)?.title||"")}</span>`:`<span class="match none">No link to the tree</span>`}</div><div class="note">${esc(g.why)}</div></div>
+    <div class="acts"><span class="note">Use for: ${esc(g.use)}</span>${cand(g.id)?.status==="saved"?`<button class="sm" data-q="${esc(g.id)}">Qualify for testing</button>`:cand(g.id)?.status==="qualified"?`<span class="tag k">qualified</span><a href="#prep">Evals</a>`:""}</div></div>`).join(""):`<p class="note">Nothing saved yet. Use "Save for later" in the Inbox.</p>`}
+function renderAll(){renderInbox();if(!S.edit)renderPrep();renderResults();renderTree();renderSignals()}
+
+/* ---------- actions ---------- */
+async function saveSignal(id){const c=cand(id);if(!c)return;await decide(id,"saved");if(c.status!=="saved"||S.signals.some(g=>g.id===id))return;
+  const v=[c.id,c.decided,c.name,c.company,c.kind,c.source,c.url,c.quote,c.to,c.why,"workshops, exploration, benchmarks"];
+  try{if(MCP)await call("Google Sheets","append_values",{spreadsheetId:SHEET,range:"'Market signals'!A1",values:[v]});S.signals.push(Object.fromEntries(SK.map((k,j)=>[k,v[j]])));renderAll();
+    alertLine("istat",`${c.name} saved to Market signals for the development team.${MCP?"":" (Snapshot mode: not saved.)"}`)}catch(e){alertLine("istat",`Marked saved, but not added to Market signals: ${e.message||e}`)}}
+async function decide(id,status){const c=cand(id);if(!c)return;const prev=[c.status,c.decided];c.status=status;c.decided=today();renderAll();
+  if(!MCP)return;try{await call("Google Sheets","update_values",{spreadsheetId:SHEET,range:`Inbox!M${c.row}:N${c.row}`,values:[[status,c.decided]]})}catch(e){[c.status,c.decided]=prev;renderAll();alertLine("istat",`Not saved: ${e.message||e}`)}}
+const alertLine=(id,t)=>{const el=$(id);if(el)el.textContent=t};
+const treeText=()=>S.tree.map(n=>`${n.id} (${n.type}${n.parent?", under "+n.parent:""}): ${n.title}`).join("\n");
+const SAMPLE_NEWS=`AI Assistant Weekly (sample newsletter), 11 Dec 2026
+
+1. Tessely launched Household Mode: one assistant shared by a family, with private memories for each member and a shared shopping list.
+2. Fernhill Labs released an on-device German speech model; in their own benchmark it reaches a 4% word error rate on phone audio.
+3. Cadenza Labs release 4.3 adds caller ID passthrough, so outbound calls show the brand's own phone number.
+4. Fernhill Labs is hiring a VP of Sales in Berlin.`;
+async function findCandidates(){const text=$("itext").value.trim(),origin=$("iorigin").value;if(!text){alertLine("istat","Paste some text first.");return}
+  const sample=await getSample();if(!sample){alertLine("istat","Claude is not available here.");return}
+  $("igo").disabled=true;alertLine("istat","Reading and matching to our customer problems… (a long newsletter can take up to a minute)");
+  try{const out=await sample.json(`You scout the personal AI assistant ecosystem for a product team. Their opportunity solution tree (fixed, human-owned):
+${treeText()}
+
+The text below is a newsletter, email or notes. Most of it will be noise for this team. Keep ONLY the new tools, models, agents, features or releases that serve a solution or address a customer problem in this tree (at most 6). Skip everything else: sponsored items and ads, research and policy essays, funding, data centres, hiring, and products with no link to the tree. For each kept item:
+- name (short), company, kind (tool|model|agent|release|partner)
+- quote: 6 to 30 words copied EXACTLY from the text
+- url: the item's own link exactly as written in the text (if the text uses numbered references like [9], take the link listed under that number), or "" if there is none
+- match: "solution" if it serves an existing solution (give its S id), "opportunity" if it addresses a customer problem but fits no listed solution (give the O or P id), "new solution" if it is a new way to solve a listed problem (give the O or P id)
+- to: the id
+- why: one plain sentence, no hype. A vendor's own benchmark is a claim, not proof.
+Also return source: the newsletter or sender name and the issue date if the text states them (like "TLDR AI 2026-12-11"), else "". And skipped: short titles of the items you left out (at most 12).
+Return JSON only: {"source":"","items":[{"name":"","company":"","kind":"","quote":"","url":"","match":"","to":"","why":""}],"skipped":[""]}
+
+TEXT:
+${text}`,{cache:false});
+    const items=(out?.items||[]).filter(i=>i&&i.name),ok=[],dropped=[],skipped=(out?.skipped||[]).filter(Boolean),seen=new Set(S.inbox.map(c=>norm(c.name)+"|"+norm(c.company)));
+    items.forEach(i=>{if(i.match==="none"||!i.to){skipped.push(i.name);return}
+      if(seen.has(norm(i.name)+"|"+norm(i.company))){dropped.push(i);return}
+      if(i.quote&&norm(text).includes(norm(i.quote))&&node(i.to)){i.url=(i.url&&text.includes(i.url))?String(i.url).replace(/[?&]utm_[^#]*$/,""):"";ok.push(i)}else dropped.push(i)});
+    const id=nextId(S.inbox,"IN",2),src={newsletter:"Newsletter",inbox:"Email",drive:"Drive notes",web:"Web page"}[origin]||origin;
+    const srcName=String(out?.source||"").slice(0,80)||src+" (pasted "+today()+")";
+    const vals=ok.map((i,k)=>[id(k+1),today(),i.name,i.company||"",i.kind||"release",origin,srcName,i.url||"",i.quote,i.match,i.to,i.why||"","new",""]);
+    if(MCP&&vals.length)await call("Google Sheets","append_values",{spreadsheetId:SHEET,range:"Inbox!A1",values:vals});
+    vals.forEach(v=>S.inbox.push(Object.fromEntries(IK.map((k,j)=>[k,v[j]]).concat([["row",S.inbox.length+2]]))));
+    S.filter="new";setChips();renderAll();
+    const sk=skipped.length?` ${skipped.length} item${skipped.length===1?"":"s"} skipped as not relevant to the tree (${skipped.slice(0,4).join("; ")}${skipped.length>4?"; …":""}).`:"";
+    alertLine("istat",`${ok.length} candidate${ok.length===1?"":"s"} added to the inbox${out?.source?" from "+srcName:""}.${sk}${dropped.length?` ${dropped.length} left out (already in the inbox, quote not word for word, or unknown tree id).`:""}${MCP?"":" (Snapshot mode: not saved.)"}`)}
+  catch(e){alertLine("istat",`Stopped: ${e.message||e}`)}finally{$("igo").disabled=false}}
+const METHODS=["transcript check","timed on the recording","code check","manual review","document check"];
+const STYLE=()=>["E-01","E-02","E-06"].map(i=>S.tests.find(t=>t.id===i)).filter(Boolean).map(t=>`- test "${t.test}" | metric "${t.metric}" | method "${t.method}" | pass_when "${t.pass}"`).join("\n");
+const clip=(v,w,c)=>{let x=String(v||"").trim().replace(/\s+/g," ").replace(/[.;]+$/,"").replace(/^the assistant (should |can |will |must )?/i,"");x=x.charAt(0).toUpperCase()+x.slice(1);let ws=x.split(" ");if(ws.length>w)x=ws.slice(0,w).join(" ");while(x.length>c&&x.includes(" "))x=x.slice(0,x.lastIndexOf(" "));return x.replace(/[,:;–-]+$/,"").trim()};
+async function genTests(cid){const c=cand(cid),sample=await getSample(),st=`ps-${cid}`;if(!sample){alertLine(st,"Claude is not available here.");return}
+  alertLine(st,"Drafting evals…");
+  try{const n=node(c.to),have=scope(c),ex=(have.length?have:active().slice(0,4)).map(t=>`${t.id} ${t.cat}: ${t.test} | ${t.metric} | ${t.method} | ${t.pass}`).join("\n");
+    const out=await sample.json(`${have.length?"This candidate already runs the eval set below. Propose 0 to 3 NEW evals only for gaps the set does not cover; do not repeat or reword existing ones.":"Draft 2 to 4 evals that would show whether this candidate really delivers."} They become a reusable eval set for ${c.to}: ${n?.title||""}, used for every candidate that serves it, in a personal AI assistant run by a telco for its customers.
+Candidate: ${c.name} by ${c.company}. ${c.quote?`Source says: "${c.quote}".`:""}
+Categories (use exactly one per eval): ${S.cats.map(x=>`${x.name} (${x.covers})`).join("; ")}.
+Each eval is a real user job with a measurable pass bar, run by our team outside this tool. Plain words.
+Keep every field as short as our library examples: test at most 7 words (no full sentences, no "the assistant"), metric at most 6 words, method one of ${METHODS.join(", ")}, pass_when at most 4 words (a number or count, like "18 of 20" or "1.0 s or less").
+Library examples (match their length and style):
+${STYLE()}
+${have.length?"Existing set for this solution":"More examples"}:
+${ex}
+Return JSON only: {"tests":[{"category":"","test":"","metric":"","method":"","pass_when":""}]}`,{cache:false});
+    const cats=S.cats.map(x=>x.name),seen=new Set(active().map(t=>norm(t.test))),ts=(out?.tests||[]).filter(t=>t&&t.test&&cats.includes(t.category)&&!seen.has(norm(t.test))).slice(0,4);
+    if(!ts.length){alertLine(st,have.length?"No gaps found: the existing eval set covers it.":"No usable evals came back. Try again.");return}
+    const id=nextId(S.tests,"E",2);
+    const vals=ts.map((t,k)=>[id(k+1),c.to,t.category,clip(t.test,7,60),clip(t.metric,6,45),METHODS.includes(String(t.method||"").trim().toLowerCase())?String(t.method).trim().toLowerCase():clip(t.method,4,30),clip(t.pass_when,5,30),"no","active","",today()]);
+    if(MCP)await call("Google Sheets","append_values",{spreadsheetId:SHEET,range:"Tests!A1",values:vals});
+    vals.forEach(v=>S.tests.push(Object.fromEntries(TK.map((k,j)=>[k,v[j]]))));renderAll();alertLine(`ps-${cid}`,`${vals.length} eval${vals.length===1?"":"s"} added to the ${c.to} set.${MCP?"":" (Snapshot mode: not saved.)"}`)}
+  catch(e){alertLine(st,`Stopped: ${e.message||e}`)}}
+const csvOf=cid=>{const c=cand(cid);return ["company,test,result,pass",...scope(c).map(t=>`${c.company},${t.id},,`)].join("\n")};
+async function savePlan(cid){const c=cand(cid),ts=scope(c),st=`ps-${cid}`;
+  const md=`# Eval run plan: ${c.name} (${c.company}), ${today()}\n\nA snapshot. The eval set itself lives in the Sheet's Tests tab and may change later.\n\nWhy we test it: ${c.why}\nTree: ${c.match} ${c.to} ${node(c.to)?.title||""}\n${c.url?`Source: ${c.url}\n`:""}\n${ts.map(t=>`## ${t.id} ${t.test}\n- Eval set: ${t.sol||"core"}\n- Category: ${t.cat}\n- Metric: ${t.metric}\n- How we measure: ${t.method}\n- Pass when: ${t.pass}\n`).join("\n")}\n## Return the results as CSV\n\n${csvOf(cid)}\n`;
+  if(!MCP){alertLine(st,"Snapshot mode: connect Google Drive to save.");return}
+  try{const r=await call("Google Drive","create_file",{title:`Eval run plan ${c.id} ${c.company} – ${today()}`,parentId:OUTFOLDER,contentMimeType:"text/markdown",textContent:md});const f=findFiles(r)[0];
+    $(st).innerHTML=`Saved: ${f?.viewUrl?`<a href="${esc(f.viewUrl)}" target="_blank" rel="noopener">${esc(f.title)}</a>`:"run plan in Drive"}`}catch(e){alertLine(st,`Not saved: ${e.message||e}`)}}
+async function importResults(){const lines=$("rtext").value.trim().split(/\r?\n/).filter(Boolean);if(lines.length<2){alertLine("rstat","Paste a header row and at least one result.");return}
+  const h=lines[0].toLowerCase().split(",").map(s=>s.trim()),ix=k=>h.indexOf(k);
+  if(["company","test","result","pass"].some(k=>ix(k)<0)){alertLine("rstat","The header needs company, test, result, pass.");return}
+  const pv=p=>p[p.length-(h.length-ix("pass"))]||"";const ok=[],bad=[];lines.slice(1).forEach(l=>{const p=l.split(",").map(s=>s.trim()),t=S.tests.find(x=>x.id===p[ix("test")]);
+    const res=p.slice(ix("result"),p.length-(h.length-1-ix("result"))).join(", ");
+    if(t&&p[ix("company")]&&res&&/^(yes|no)$/i.test(pv(p)))ok.push([today(),p[ix("company")],t.id,t.cat,res,pv(p).toLowerCase(),"imported "+today()]);else bad.push(p[ix("test")]||l)});
+  const before=proofKey(),bp=Object.fromEntries(JSON.parse(before));
+  try{if(MCP&&ok.length)await call("Google Sheets","append_values",{spreadsheetId:SHEET,range:"Results!A1",values:ok});
+    ok.forEach(v=>S.results.push(Object.fromEntries(RK.map((k,j)=>[k,v[j]]))));renderAll();
+    const changed=JSON.parse(proofKey()).filter(([id,p])=>JSON.stringify(p)!==JSON.stringify(bp[id])).map(([id])=>id);
+    alertLine("rstat",`${ok.length} result${ok.length===1?"":"s"} imported${bad.length?`; ${bad.length} skipped (unknown test id, wrong company or pass not yes/no: ${bad.join(", ")})`:""}.${changed.length?` Customer problems updated under ${changed.join(", ")}.`:""}${MCP?"":" (Snapshot mode: not saved.)"}`)}
+  catch(e){alertLine("rstat",`Not imported: ${e.message||e}`)}}
+
+/* ---------- edit evals ---------- */
+const testRow=t=>TK.map(k=>t[k]??"");
+const evSt=t=>isCore(t)?"es-core":`es-${t.sol}`;
+async function rewriteTests(old){if(!MCP)return;const n=Math.max(old.length,S.tests.length)+1,vals=[SNAP.Tests[0],...S.tests.map(testRow)];while(vals.length<n)vals.push(Array(TK.length).fill(""));
+  await call("Google Sheets","update_values",{spreadsheetId:SHEET,range:`Tests!A1:K${n}`,values:vals})}
+async function saveEdit(id){const t=S.tests.find(x=>x.id===id);if(!t)return;const st=evSt(t),old=S.tests.map(x=>({...x}));
+  const v=k=>($("e-"+k)?.value||"").trim();if(!v("test")||!v("pass")){alertLine(st,"An eval needs a name and a pass bar.");return}
+  const f={test:v("test"),metric:v("metric"),method:v("method"),pass:v("pass"),cat:v("cat")};S.edit="";let msg;
+  if(locked(id)){const base=t.vof||t.id,vs=S.tests.filter(x=>x.vof===base).length,nid=base+"bcdefghij"[vs];
+    t.status="replaced";S.tests.push({...t,...f,id:nid,status:"active",vof:base,created:today()});msg=`${nid} created as a new version of ${base}. Runs of ${id} stay on record; ${nid} needs fresh runs.`}
+  else{Object.assign(t,f);msg=`${id} updated.`}
+  renderAll();try{await rewriteTests(old);alertLine(st,msg+(MCP?" Save a run plan again to refresh a Drive copy.":" (Snapshot mode: not saved.)"))}catch(e){S.tests=old;renderAll();alertLine(st,`Not saved: ${e.message||e}`)}}
+async function removeTest(id,retire){const k=S.tests.findIndex(x=>x.id===id);if(k<0)return;const t=S.tests[k],st=evSt(t),old=S.tests.map(x=>({...x}));
+  if(!retire&&locked(id)){alertLine(st,`${id} has runs, so it can only be retired.`);return}
+  if(retire)t.status="retired";else S.tests.splice(k,1);renderAll();
+  try{await rewriteTests(old);alertLine(st,`${id} ${retire?"retired: its runs stay on record, but it no longer counts in the map":"removed"}.${MCP?"":" (Snapshot mode: not saved.)"}`)}catch(e){S.tests=old;renderAll();alertLine(st,`Not saved: ${e.message||e}`)}}
+/* ---------- ask ---------- */
+function sources(){const src={};
+  S.tree.forEach(n=>src[n.id]={type:"tr",label:"customer problems",text:`${n.type}: ${n.title}${n.parent?` (under ${n.parent})`:""}`,href:"#tree"});
+  S.inbox.forEach(c=>src[c.id]={type:"sg",label:c.status==="saved"?"market signal, saved":"market signal",text:`${c.company}: ${c.name}. ${c.origin}, ${c.source}, ${c.date}.${c.quote?` Says: "${c.quote}".`:""} Matched to ${c.to||"nothing"} (${c.match}). Status: ${c.status}.`,href:c.status==="saved"?"#signals":"#inbox",url:c.url});
+  const Lt=latest();S.tests.forEach(t=>{const runs=Object.values(Lt).filter(r=>r.test===t.id),planned=companies().filter(co=>scopeOfCompany(co).some(x=>x.id===t.id)&&!Lt[co+"|"+t.id]);
+    const head=`Eval ${t.id} (${t.sol?`set ${t.sol}`:"core"}, ${t.cat}${t.status!=="active"?`, ${t.status}`:""}): ${t.test}. Pass when ${t.pass}.`;
+    src[t.id]=runs.length?{type:"ev",label:"test evidence",text:`${head} Our latest runs: ${runs.map(r=>`${r.company} ${r.date}: ${r.result}, ${/^y/i.test(r.pass)?"PASSED":"FAILED"}`).join("; ")}.${planned.length?` Planned, not run yet for: ${planned.join(", ")}.`:""}`,href:"#results"}
+      :{type:"pl",label:"test planned",text:`${head} Not run yet${planned.length?` (planned for ${planned.join(", ")})`:""}.`,href:"#prep"}});
+  return src}
+const ASKED=[];
+async function ask(q){q=(q||$("aq").value).trim();if(!q){alertLine("astat","Type a question first.");return}
+  const sample=await getSample();if(!sample){alertLine("astat","Claude is not available here.");return}
+  const src=sources(),ctx=Object.entries(src).map(([id,x])=>`[${id}] (${x.label}) ${x.text}`).join("\n");
+  $("ago").disabled=true;alertLine("astat","Reading the tree, signals, tests and results…");
+  try{const out=await sample.json(`You answer questions for a product team that runs a personal AI assistant for a telco's customers. Use ONLY the sources below. Each source has an id and a type:
+- opportunity tree: our validated customer problems and solutions
+- market signal: what a company or source says; a claim, not proof, even if it quotes a benchmark
+- test planned: a test we wrote but have not run
+- test evidence: our own test result (pass or fail)
+Rules: cite the id in square brackets after every claim, like [E-02] or [IN-01]. Never present a market signal as tested. Say plainly what we have tested and what is only claimed. If the sources do not answer the question, say so. Plain words.\nFormat the answer in Markdown: one short opening sentence; when the question is about a vendor, a solution or coverage, one "### S1: <solution title>" heading per solution; under it, a table of our eval runs with exactly these columns: | Eval | Result | Pass | Date | (Eval cell like "[E-02] Reply speed", Pass is ✓ or ✗, use "not run" for planned evals), then "- " bullets for market signals and claims not tested yet, each with its [IN-..] id. End with a one-line summary. No other headings.
+Return JSON only: {"answer":"","tested":["test ids with evidence that you used"],"only_claimed":["IN ids you used that we have not tested"],"gaps":"one sentence on what we don't know yet, or empty"}
+
+SOURCES:
+${ctx}
+
+QUESTION: ${q}`,{cache:false});
+    const ans=String(out?.answer||"").trim();if(!ans){alertLine("astat","No answer came back. Try again.");return}
+    const used=[...new Set([...ans.matchAll(/\[([A-Z]+-?\d+[a-z]?)\]/g)].map(m=>m[1]))],known=used.filter(id=>src[id]),unknown=used.filter(id=>!src[id]);
+    ASKED.unshift({q,ans,known,unknown,gaps:out?.gaps||""});$("aq").value="";renderAsk();alertLine("astat","")}
+  catch(e){alertLine("astat",`Stopped: ${e.message||e}`)}finally{$("ago").disabled=false}}
+function md(text,chip){const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\[([A-Z]+-?\d+[a-z]?)\]/g,(m,id)=>chip(id));
+  const lines=String(text).split(/\r?\n/),out=[];let i=0;
+  while(i<lines.length){const l=lines[i].trim();
+    if(!l){i++;continue}
+    if(/^\|/.test(l)){const rows=[];while(i<lines.length&&/^\|/.test(lines[i].trim())){const r=lines[i].trim();if(!/^\|[\s:|-]+\|$/.test(r))rows.push(r.replace(/^\||\|$/g,"").split("|").map(c=>c.trim()));i++}
+      if(rows.length)out.push(`<div class="scroll"><table class="at"><tr>${rows[0].map(c=>`<th>${inl(c)}</th>`).join("")}</tr>${rows.slice(1).map(r=>`<tr>${r.map(c=>`<td class="${c==="✓"?"ok":c==="✗"?"no":""}">${inl(c)}</td>`).join("")}</tr>`).join("")}</table></div>`);continue}
+    if(/^[-*] /.test(l)){const it=[];while(i<lines.length&&/^[-*] /.test(lines[i].trim())){it.push(`<li>${inl(lines[i].trim().slice(2))}</li>`);i++}out.push(`<ul>${it.join("")}</ul>`);continue}
+    const h=l.match(/^(#{1,4})\s+(.*)/);if(h){out.push(`<h4>${inl(h[2])}</h4>`);i++;continue}
+    out.push(`<p>${inl(l)}</p>`);i++}
+  return out.join("")}
+function renderAsk(){const src=sources(),chip=id=>{const x=src[id];return x?`<a class="pv ${x.type}" href="${x.href}" title="${esc(x.label)}">${esc(id)}</a>`:`<span class="pv" title="not a known source">${esc(id)}?</span>`};
+  const order={ev:0,pl:1,sg:2,tr:3};
+  $("alist").innerHTML=ASKED.map(a=>`<div class="ans"><div class="qq">${esc(a.q)}</div>${md(a.ans,chip)}
+    ${a.gaps?`<p class="note">Not known yet: ${esc(a.gaps)}</p>`:""}
+    <div class="src"><b>Sources</b>${a.known.sort((x,y)=>order[src[x].type]-order[src[y].type]).map(id=>`<div>${chip(id)} <span class="note">${esc(src[id].label)}:</span> ${esc(src[id].text)}${src[id].url?` <a href="${esc(src[id].url)}" target="_blank" rel="noopener">source</a>`:""}</div>`).join("")}
+    ${a.unknown.length?`<div class="note">Removed: ${a.unknown.map(esc).join(", ")} cited but not found in the tool.</div>`:""}</div></div>`).join("")}
+
+/* ---------- proof tip ---------- */
+let tipFor="";
+function showTip(el){const [sol,co]=el.dataset.pf.split("|"),p=proofs(sol).find(x=>x.co===co);if(!p)return;const tip=$("tip");
+  tip.innerHTML=`<div class="tq">${esc(co)} · ${esc(sol)}</div><table class="tt"><tr><th>Eval</th><th>Result</th><th></th><th>Date</th></tr>${p.items.map(x=>`<tr><td>${esc(x.id)} ${esc(x.test)}</td><td>${esc(x.result)}</td><td>${x.ok?"pass":"fail"}</td><td>${esc(x.date)}</td></tr>`).join("")}</table>`;
+  const r=el.getBoundingClientRect();tip.classList.add("on");const w=tip.offsetWidth,h=tip.offsetHeight;
+  tip.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+"px";tip.style.top=(r.bottom+h+8>innerHeight?r.top-h-6:r.bottom+6)+"px";tipFor=el.dataset.pf}
+const hideTip=()=>{$("tip").classList.remove("on");tipFor=""};
+document.addEventListener("mouseover",e=>{const b=e.target.closest(".pf");if(b)showTip(b)});
+document.addEventListener("mouseout",e=>{const b=e.target.closest(".pf");if(b&&!b.contains(e.relatedTarget))hideTip()});
+document.addEventListener("focusin",e=>{const b=e.target.closest(".pf");if(b)showTip(b)});
+document.addEventListener("focusout",e=>{if(e.target.closest(".pf"))hideTip()});
+document.addEventListener("click",e=>{const b=e.target.closest(".pf");if(b){if(tipFor===b.dataset.pf&&e.pointerType!=="mouse")hideTip();else showTip(b)}else if(tipFor)hideTip()});
+addEventListener("scroll",hideTip,{passive:true});
+
+/* ---------- wiring ---------- */
+function setChips(){document.querySelectorAll("#if button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.f===S.filter)))}
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+  if(d.q)decide(d.q,"qualified");else if(d.r)decide(d.r,"rejected");else if(d.s)saveSignal(d.s);else if(d.edit){S.edit=d.edit;renderPrep()}else if(d.ecancel){S.edit="";renderPrep()}else if(d.esave)saveEdit(d.esave);else if(d.del)removeTest(d.del);else if(d.retire)removeTest(d.retire,true);else if(d.ask){$("aq").value=d.ask;ask(d.ask)}else if(d.f){S.filter=d.f;setChips();renderInbox()}
+  else if(d.g)genTests(d.g);else if(d.plan)savePlan(d.plan);
+  else if(d.csv){navigator.clipboard?.writeText(csvOf(d.csv)).then(()=>alertLine(`ps-${d.csv}`,"CSV copied: run the tests, fill in result and pass, then import it on the Results tab."),()=>alertLine(`ps-${d.csv}`,csvOf(d.csv)))}});
+$("igo").onclick=findCandidates;$("isample").onclick=()=>{$("itext").value=SAMPLE_NEWS;$("iorigin").value="newsletter"};
+let armed=0;$("reset").onclick=async()=>{if(!armed){armed=1;$("reset").textContent="Click again to reset Inbox, Tests, Results and Market signals";setTimeout(()=>{armed=0;$("reset").textContent="Reset demo data"},5000);return}
+  armed=0;$("reset").textContent="Reset demo data";const tabs=[["Inbox","N",SNAP.Inbox,S.inbox,set.inbox],["Tests","K",SNAP.Tests,S.tests,set.tests],["Results","G",SNAP.Results,S.results,set.results],["'Market signals'","K",SNAP.Signals,S.signals,set.signals]];
+  try{for(const [t,col,seed,cur,fn] of tabs){const n=Math.max(seed.length,cur.length+1),w=seed[0].length,vals=Array.from({length:n},(_,i)=>seed[i]||Array(w).fill(""));
+      if(MCP)await call("Google Sheets","update_values",{spreadsheetId:SHEET,range:`${t}!A1:${col}${n}`,values:vals});fn(seed)}
+    renderAll();$("resetst").textContent=`Back to the demo start.${MCP?"":" (Snapshot mode.)"} Test plan Docs stay in Drive.`}catch(e){$("resetst").textContent=`Not reset: ${e.message||e}`}};
+$("rgo").onclick=importResults;$("ago").onclick=()=>ask();$("rsample").onclick=()=>{$("rtext").value=SNAP.demo_import};
+function route(){const h=(location.hash||"#inbox").slice(1),v=["inbox","prep","results","ask","signals","tree","library"].includes(h)?h:"inbox";
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  document.querySelectorAll("#tabs a").forEach(x=>{if(x.getAttribute("href")==="#"+v)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")})}
+window.addEventListener("hashchange",route);
+set.tree(SNAP.Tree);set.cats(SNAP.Categories);set.inbox(SNAP.Inbox);set.tests(SNAP.Tests);set.results(SNAP.Results);set.signals(SNAP.Signals);renderAll();route();
+$("livetx").textContent=`Snapshot from ${SNAP.at}`;
+window.DI={S,proofs,mapData,latest,set};
+(async()=>{try{MCP=await claude.use("mcp")}catch(e){MCP=null}if(!MCP){$("livetx").textContent=`Snapshot from ${SNAP.at}. Connect Google Sheets and Drive to work live.`;return}
+  const got={};const on=(k,fn)=>ev=>{if(ev.type==="data"){const v=findValues(ev.result?.payload);if(v&&v.length>=1){fn(v);got[k]=1;renderAll();if(got.i&&got.t){S.live=true;$("live").classList.add("on");$("livetx").textContent="Live from Google Sheets"}}}
+    else if(ev.type==="error"&&!S.live)$("livetx").textContent=`Snapshot from ${SNAP.at}: Google Sheets ${ev.error?.code||"unavailable"}`};
+  const W=(k,range,fn,ms)=>MCP.watchTool("Google Sheets","get_values",{spreadsheetId:SHEET,range},on(k,fn),{refetchInterval:ms});
+  W("o","'Opportunity tree'!A1:E200",set.tree,600000);W("c","Categories!A1:C50",set.cats,600000);W("i","Inbox!A1:N2000",set.inbox,60000);W("t","Tests!A1:K2000",set.tests,60000);W("r","Results!A1:G5000",set.results,60000);W("g","'Market signals'!A1:K2000",set.signals,60000)})();
+/* collapsible cards: one line with the title by default (K, 11 Dec) */
+(()=>{const OPEN=new Set(),LISTS=["ilist","plist","eset","slist"];
+  const key=c=>c.id||(c.querySelector("h3")?.textContent||"").replace(/\s+/g," ").trim();
+  const apply=box=>{box.querySelectorAll(":scope>.card").forEach(c=>{const h=c.querySelector("h3");if(!h)return;const k=key(c),open=OPEN.has(k);
+      c.classList.toggle("cl",!open);if(h.getAttribute("tabindex")!=="0"){h.setAttribute("tabindex","0");h.setAttribute("role","button");h.classList.add("tg")}h.setAttribute("aria-expanded",open?"true":"false")});
+    const b=box.previousElementSibling?.classList?.contains("xall")?box.previousElementSibling:null;
+    if(b){const cs=[...box.querySelectorAll(":scope>.card")];b.hidden=cs.length<2;b.textContent=cs.length&&cs.every(c=>OPEN.has(key(c)))?"Collapse all":"Expand all"}};
+  const toggle=(box,c)=>{const k=key(c);OPEN.has(k)?OPEN.delete(k):OPEN.add(k);apply(box)};
+  LISTS.forEach(id=>{const box=document.getElementById(id);if(!box)return;
+    const b=document.createElement("button");b.type="button";b.className="lnk xall";b.textContent="Expand all";box.before(b);
+    b.onclick=()=>{const cs=[...box.querySelectorAll(":scope>.card")],all=cs.every(c=>OPEN.has(key(c)));cs.forEach(c=>all?OPEN.delete(key(c)):OPEN.add(key(c)));apply(box)};
+    box.addEventListener("click",e=>{const h=e.target.closest("h3.tg");if(!h||e.target.closest("a,button"))return;const c=h.closest(".card");if(c&&c.parentElement===box)toggle(box,c)});
+    box.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const h=e.target.closest?.("h3.tg");if(!h)return;e.preventDefault();toggle(box,h.closest(".card"))});
+    new MutationObserver(()=>apply(box)).observe(box,{childList:true});apply(box)});
+  window.DI_OPEN=OPEN})();
+</script>
+</body></html>

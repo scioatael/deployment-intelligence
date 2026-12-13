@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deployment Intelligence: Personal AI assistant ecosystem</title>
+<meta name="claude:search" content="Deployment Intelligence for the personal AI assistant ecosystem: new tools, models and agents are matched to the team's opportunity solution tree, qualified or rejected in an inbox, turned into tests, and the imported test results build a maturity map per vendor and category. Fictional partners, real public market items with sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+/*STYLE*/
+<style>
+.card{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px}
+.card h3{margin:0 0 4px}.card .meta{font-size:14px;color:var(--mute)}.card q{margin:6px 0;font-size:15px}
+.match{display:inline-block;font-size:14px;border-radius:4px;padding:2px 8px;margin:4px 0;background:var(--card);border:1px solid var(--line)}
+.match.new{border-color:var(--or);color:var(--or)}.ic{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:6px}nav a.lib{display:inline-flex;align-items:center}
+.pv{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:1px 6px;margin:0 2px;border:1px solid var(--line);white-space:nowrap;text-decoration:none;color:var(--ink)}.pv.ev{background:var(--ink);color:var(--bg);border-color:var(--ink)}.pv.pl{border-style:dashed}.pv.sg{border-color:var(--or);color:var(--or)}.pv.tr{background:var(--card)}
+.ans h4{margin:14px 0 4px;font-size:16px}.ans ul{margin:4px 0 8px;padding-left:20px}.ans li{margin:3px 0}table.at{margin:4px 0 8px;font-size:14px}table.at td.ok{color:var(--ok);font-weight:600}table.at td.no{color:var(--or);font-weight:600}
+.ans{border-top:1px solid var(--line);padding:14px 0}.ans .qq{font-weight:600;margin-bottom:6px}.ans p{margin:6px 0}.ans .src{font-size:14px;margin-top:8px}.ans .src div{margin:3px 0}
+.ea{white-space:nowrap;text-align:right}.ea button{margin-left:4px}button.sm{min-height:30px;font-size:13px;padding:0 8px}tr.ed td:first-child{min-width:300px}tr.ed input,tr.ed select{display:block;width:100%;min-height:32px;font-size:14px;margin:3px 0}
+.proof{margin-top:6px;font-size:14px}button.pf{min-height:28px;font-size:13px;padding:0 8px;margin:2px 4px 2px 0;border-color:var(--or)}button.pf.all{border-color:var(--ok)}#tip .tt{border-collapse:collapse;margin-top:6px;font-size:13px}#tip .tt th,#tip .tt td{text-align:left;padding:2px 10px 2px 0;border:0;color:inherit;background:none}#tip .tt th{opacity:.7;font-weight:500}
+button.lnk{border:0;background:none;min-height:0;padding:4px 0;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px;color:var(--mute)}
+.match.none{opacity:.7}
+.acts{display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:120px}
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mute);margin:4px 0 14px}.flow b{color:var(--ink);font-weight:600}.flow span{opacity:.6}
+.map{border-collapse:separate;border-spacing:4px}.map th{text-align:center;font-size:14px}.map th:first-child{text-align:left}
+.map td{border:none;text-align:center;border-radius:6px;padding:10px 8px;font-size:14px;min-width:96px;background:var(--card)}
+.map td:first-child{text-align:left;background:none;font-weight:600;min-width:130px}
+.map td.p4{background:var(--ink);color:var(--bg)}.map td.p3{background:repeating-linear-gradient(135deg,var(--card) 0 6px,light-dark(#d6d8db,#2c2f33) 6px 12px)}
+.map td.p1{outline:2px solid var(--or);color:var(--or)}.map td.p0{color:var(--mute)}
+.map small{display:block;font-size:12px;opacity:.8}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:6px 0 14px}.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px;background:var(--card)}
+.legend i.p4{background:var(--ink)}.legend i.p3{background:repeating-linear-gradient(135deg,var(--card) 0 3px,#999 3px 6px)}.legend i.p1{outline:2px solid var(--or)}
+.node{padding:8px 0 8px 0;border-top:1px solid var(--line)}.node.sol{padding-left:28px}.node>.k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.mini{font-size:14px;margin:4px 0 0}.mini a{margin-right:8px}
+pre.csv{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:13px;white-space:pre-wrap}
+/* colour + readability pass (11 Dec) */
+:root{--faint:light-dark(#757b83,#878d94);--acc:light-dark(#2f5bd3,#86a8ff);--acct:light-dark(#edf2fd,#1b2440);--accbg:light-dark(#b3cdff,#9cbaff);--accink:#0d1b3e;--okt:light-dark(#e8f5ed,#15301f);--ort:light-dark(#fff1e9,#3a1e10);--or:light-dark(#d9480f,#ff7a3d);--mute:light-dark(#5b6168,#a3a9b0)}
+.note,.card .meta,th,.kv dt,.flow,.legend,.live,.sub,.reads span{color:var(--faint)}
+.card .meta a,.note a{color:var(--mute)}
+a.id{color:var(--acc);border-bottom-color:transparent}a.id:hover{border-bottom-color:var(--acc)}
+nav a[aria-current=page]{background:var(--accbg);color:var(--accink)}nav a.lib[aria-current=page]{color:var(--accink)}nav a b{color:light-dark(#8a2c00,#ff8a4c)}nav a[aria-current=page] b{color:#7a2500}
+nav a:not([aria-current=page]):hover{background:var(--acct)}
+button.k{background:var(--accbg);border-color:var(--accbg);color:var(--accink)}button.k:hover{filter:brightness(.96)}
+.chips button[aria-pressed=true]{background:var(--acct);color:var(--acc);border-color:var(--acc)}
+.match{background:var(--acct);border-color:transparent;color:var(--acc);font-weight:500}
+.match.new{background:var(--ort);border-color:transparent;color:var(--or)}
+.match.none{background:var(--card);color:var(--faint);opacity:1}
+.tag{color:var(--mute)}.tag.k{background:var(--acct);border-color:transparent;color:var(--acc);font-weight:500}.tag.o{background:var(--ort);border-color:transparent}
+.ok,table.at td.ok,.st.ok{color:var(--ok)}
+button.pf{background:var(--ort);border-color:transparent;color:var(--ink)}button.pf.all{background:var(--okt);border-color:transparent}button.pf .note{color:var(--mute)}
+button.pf:hover{outline:1px solid var(--or)}button.pf.all:hover{outline-color:var(--ok)}
+.node>.k{color:var(--faint)}
+.node.t-outcome{border-left:3px solid var(--ink);padding-left:12px}
+.node.t-customer>.k{color:var(--or)}
+.node.t-product>.k{color:var(--acc)}
+.node.t-solution{border-left:3px solid var(--acct);padding-left:25px;margin-left:16px}
+.node.t-solution>.k{color:var(--acc)}
+.panel{background:var(--card)}
+.card.cl{padding:9px 0;grid-template-columns:minmax(0,1fr)}.card.cl>div:first-child>*:not(h3){display:none}.card.cl>*:not(:first-child){display:none}.card.cl h3{margin:0}
+h3.tg{cursor:pointer}h3.tg::before{content:"";display:inline-block;width:7px;height:7px;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:rotate(45deg);margin:0 10px 3px 2px;transition:transform .15s}.card.cl h3.tg::before{transform:rotate(-45deg);margin-bottom:1px}
+h3.tg:hover{color:var(--acc)}button.xall{display:block;margin:0 0 4px auto}
+
+</style>
+</head>
+<body>
+<header class="band top" style="padding-top:16px;padding-bottom:16px"><div class="wrap">
+  <h1 style="font-size:clamp(22px,2.6vw,28px);max-width:none">Deployment Intelligence</h1>
+  <p class="sub" style="margin-bottom:0">Personal AI assistant ecosystem</p><p class="sub" style="display:none"><span class="live" id="live"><i></i><span id="livetx">Snapshot</span></span></p>
+</div></header>
+<nav><div class="s" id="tabs"><a href="#inbox" style="display:inline-flex;align-items:center"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1"/><path d="M2.5 4.5 8 9l5.5-4.5"/></svg>Inbox&nbsp;<b id="ncount"></b></a><span class="arr" aria-hidden="true">→</span><a href="#prep" style="display:inline-flex;align-items:center"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4l1.2 1.2L6 3M2.5 8.5l1.2 1.2L6 7.5M2.5 13l1.2 1.2L6 12M8 4.2h5.5M8 8.7h5.5M8 13.2h5.5"/></svg>Evals&nbsp;<b id="pcount"></b></a><span class="arr" aria-hidden="true">→</span><a href="#results" style="display:inline-flex;align-items:center"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx=".5"/><rect x="9" y="2.5" width="4.5" height="4.5" rx=".5"/><rect x="2.5" y="9" width="4.5" height="4.5" rx=".5"/><rect x="9" y="9" width="4.5" height="4.5" rx=".5"/></svg>Results</a><span class="arr" aria-hidden="true">→</span><a href="#ask" style="display:inline-flex;align-items:center"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg>Ask</a><span class="sep" aria-hidden="true"></span><a class="lib" href="#tree"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v4M8 6.5H3.5v3M8 6.5h4.5v3M8 6.5v3"/><circle cx="8" cy="2.5" r="1.3"/><circle cx="3.5" cy="11" r="1.5"/><circle cx="8" cy="11" r="1.5"/><circle cx="12.5" cy="11" r="1.5"/></svg>Customer problems</a><a class="lib" href="#library"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.8 2.5v4.2L3 12.6a1 1 0 0 0 .9 1.4h8.2a1 1 0 0 0 .9-1.4L9.2 6.7V2.5M4.6 10h6.8"/></svg>Eval library</a><a class="lib" href="#signals"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13.5v-3M6 13.5v-6M10 13.5v-9M14 13.5V2"/></svg>Market signals</a></div></nav>
+<main>
+<section class="band view" id="v-inbox"><div class="wrap">
+  <h2>Inbox: daily market scan to address the customer problem</h2>
+  <div class="flow"><b>Customer problems</b><span>→</span><b>Scan</b><span>→</span><b>Inbox</b><span>→</span>qualify, save for later or reject<span>→</span>evals<span>→</span>results</div>
+  <p>New tools, models, agents and releases from the market scan, the inbox, Drive and newsletters. Each signal or evidence is mapped to our customer problems: it serves an existing solution or opens a new solution for a known problem.</p>
+  <div class="two">
+    <div>
+      <div class="row chips" id="if"><button type="button" data-f="new" aria-pressed="true">To decide</button><button type="button" data-f="qualified" aria-pressed="false">Qualified</button><button type="button" data-f="saved" aria-pressed="false">Saved for later</button><button type="button" data-f="rejected" aria-pressed="false">Rejected</button><button type="button" data-f="all" aria-pressed="false">All</button></div>
+      <div id="ilist"></div>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">Add from a newsletter, email or notes</h3>
+      <div class="row"><select id="iorigin" aria-label="Where it came from"><option value="newsletter">Newsletter</option><option value="inbox">Email</option><option value="drive">Drive notes</option><option value="web">Web page</option></select><button type="button" id="isample">Use a sample newsletter</button></div>
+      <textarea id="itext" placeholder="Paste a newsletter, an email or notes. Claude keeps only what fits our customer problems; links are kept as sources." aria-label="Text"></textarea>
+      <div class="row"><button class="k" id="igo" type="button">Search for signals</button></div><div class="status" id="istat"></div>
+      <p class="note" style="margin-top:12px" id="scaninfo"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band view" id="v-prep"><div class="wrap">
+  <h2>Evals</h2>
+  <p>Each qualified candidate runs the eval set of the solution it serves, plus the core evals. Save a run plan for whoever runs the tests; results come back on the Results tab.</p>
+  <div id="plist"></div>
+</div></section>
+
+<section class="band view" id="v-library"><div class="wrap">
+  <h2>Eval library</h2>
+  <p>Every eval we use, listed once: core evals that every candidate runs, then the eval set of each solution under Customer problems. An eval with runs is locked: changes create a new version and old runs stay on record.</p>
+  <div id="eset"></div>
+</div></section>
+
+<section class="band view" id="v-results"><div class="wrap">
+  <h2>Results: our eval runs</h2>
+  <p>Import the runs from your eval runner. Each run is one row (eval × vendor × date). Only our own runs count as proof, and they show up under Customer problems, below the solution they test.</p>
+  <p class="note" style="margin-top:-4px">Results are also imported daily from the "results" folder in Drive; each run names its source file.</p>
+  <div class="two" style="margin-top:20px">
+    <div><h3 style="margin-top:0">Latest result per test</h3><div class="scroll"><table id="rtab"></table></div></div>
+    <div class="panel">
+      <h3 style="margin-top:0">Import test results</h3>
+      <p class="note">CSV with a header row: company, test, result, pass (yes or no). Eval ids come from the Evals tab. One row per run.</p>
+      <textarea id="rtext" placeholder="company,test,result,pass" aria-label="Results CSV"></textarea>
+      <div class="row"><button type="button" id="rsample">Use sample results</button><button class="k" id="rgo" type="button">Import</button></div><div class="status" id="rstat"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band view" id="v-ask"><div class="wrap">
+  <h2>Ask</h2>
+  <p>Ask about our product, the partners and the market. Answers use only what is in this tool, and every point shows where it comes from.</p>
+  <div class="row chips" id="asugg"><button type="button" data-ask="What does Cadenza Labs cover and what have we proven?">Cadenza Labs: what is proven?</button><button type="button" data-ask="What have we already tested for the assistant calling businesses, and what is only claimed so far?">Tested vs claimed: calling businesses</button><button type="button" data-ask="Which partner is closest to meeting our voice bar, and what is the evidence?">Voice: who is closest?</button><button type="button" data-ask="What is new in the market on assistant memory, and do we have any test evidence for it?">Memory: market and evidence</button></div>
+  <div class="row askrow"><textarea id="aq" style="min-height:70px" placeholder="For example: What have we already tested for calling businesses, and what is only claimed?" aria-label="Question"></textarea><button class="k" id="ago" type="button">Ask</button></div><div class="status" id="astat"></div>
+  <div id="alist"></div>
+  <div class="legend alg"><span><b class="pv ev">test evidence</b> our own test result</span><span><b class="pv pl">test planned</b> test written, not run</span><span><b class="pv sg">market signal</b> a claim from a release, newsletter, email or notes, not tested by us</span><span><b class="pv tr">customer problems</b> our customer problems and solutions</span></div>
+</div></section>
+
+<section class="band view" id="v-signals"><div class="wrap">
+  <h2>Market signals</h2>
+  <p>Relevant signals saved for the development team. We don't test or act on them now; they are the knowledge base for workshops, exploration and benchmarks. Saved from the Inbox with "Save for later"; kept in the Sheet's "Market signals" tab.</p>
+  <div id="slist"></div>
+</div></section>
+
+<section class="band view" id="v-tree"><div class="wrap">
+  <h2>Customer problems</h2>
+  <p class="note">Our customers' validated problems and the solutions we bet on. It lives in the Sheet's "Opportunity tree" tab and is changed by people, by hand. This tool only reads it; under each node you see what the scan found and what our own evals have proven.</p>
+  <div id="ost"></div>
+</div></section>
+</main>
+<div id="tip" role="tooltip"></div>
+<footer class="band top"><div class="wrap note"><b>Example data only.</b> Partners are fictional (Cadenza Labs, Saunter.ai, Ottavo Labs). Items marked "market scan" are real public releases, linked to their source and used only as examples, with no test results. <button type="button" class="sm" id="reset">Reset demo data</button> <span id="resetst"></span></div></footer>

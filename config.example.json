@@ -1,0 +1,7 @@
+{
+  "sheet_id": "YOUR_GOOGLE_SHEET_ID",
+  "drive_folder_id": "YOUR_DRIVE_FOLDER_ID",
+  "plans_folder_id": "YOUR_TEST_PLANS_FOLDER_ID",
+  "results_folder_id": "YOUR_RESULTS_FOLDER_ID",
+  "imported_folder_id": "YOUR_RESULTS_IMPORTED_FOLDER_ID"
+}
